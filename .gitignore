@@ -1,0 +1,26 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+*.local.json
+settings.local.json
+*.pem
+*.key
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# outputs
+out/
+*.log
+.DS_Store
+
+# your own printer, parts and records (never publish these)
+my-prints/
+approval.json
+print_log.json
+*.gcode
+*.bgcode
+*.dryrun.json

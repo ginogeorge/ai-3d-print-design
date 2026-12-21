@@ -1,0 +1,40 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 (node24)
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0 (node24)
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: gate, use-path check, setup, slicing refusal, print gate, records, examples
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: end-to-end demo
+        run: python examples/demo.py
+      - name: privacy scan
+        run: python tools/privacy_scan.py --quiet .
+
+  build123d:
+    # The CAD-library template; its test is skipped where build123d is not installed.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1 (node24)
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0 (node24)
+        with:
+          python-version: "3.12"
+      - name: install build123d
+        run: pip install build123d
+      - name: build123d template test
+        run: python -m unittest discover -s tests -p "test_examples.py" -v

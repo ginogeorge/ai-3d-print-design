@@ -1,0 +1,16 @@
+{
+  "name": "print-design",
+  "version": "0.1.0",
+  "description": "AI-driven 3D design for FDM printing, from a sentence to a printed part: a guided setup that asks one question at a time and writes your config and plan, and a nine-step design skill (real dimensions with sources, drawings first, spec table, template-based CAD with measured stages, a fail-closed gate and use-path check, an optional cross-check, export and slicing with the material mapping, a print gate of one print per yes, and records).",
+  "author": {
+    "name": "Gino John"
+  },
+  "keywords": [
+    "3d-printing",
+    "cad",
+    "build123d",
+    "fdm",
+    "claude-code-plugin",
+    "approval-gates"
+  ]
+}
