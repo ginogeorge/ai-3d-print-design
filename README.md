@@ -4,7 +4,7 @@
 
 A template for letting an AI agent design parts for your 3D printer without wasting filament on guesses: real dimensions with sources, drawings before CAD, a spec table with a use check, template-based CAD with every stage measured, a fail-closed gate, a check that the real object can actually get into the part, a slice that is refused without the material mapping, and a print gate of one print per yes. AI does the measuring up, drawing, modelling and checking; a person OKs the drawings and says yes to each print.
 
-It is the public, generic version of the way I design my own hobby prints. The write-up, with what worked and what broke: **[ginojohn.com](https://ginojohn.com)**.
+It is the public, generic version of the way I design my own hobby prints. The write-up that goes with it, with what worked and what broke: **[ginojohn.com/ai-3d-print-design](https://ginojohn.com/ai-3d-print-design)**.
 
 > For general information only. The sample part and every object size in it are made up. See [Use at your own risk](#use-at-your-own-risk).
 
